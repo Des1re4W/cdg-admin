@@ -1,4 +1,3 @@
-
 let accounts = [];
 let adminToken = sessionStorage.getItem("adminToken") || "";
 
@@ -242,4 +241,65 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("searchAccounts").addEventListener("input", renderAccounts);
 
     await loadAccounts();
+});
+
+
+// modal
+
+
+function showToast(message, error = false) {
+    const toast = document.createElement("div");
+    toast.className = `toast ${error ? "error" : ""}`;
+    toast.textContent = message;
+
+    $("toastContainer").appendChild(toast);
+
+    setTimeout(() => toast.remove(), 3500);
+}
+
+function closeModal() {
+    $("modalOverlay").classList.remove("active");
+}
+
+function openModal({
+    title,
+    content,
+    confirmText = "CONFIRM",
+    danger = false,
+    onConfirm
+}) {
+    $("modalTitle").textContent = title;
+    $("modalContent").innerHTML = content;
+    $("modalConfirm").textContent = confirmText;
+    $("modalConfirm").classList.toggle("danger", danger);
+
+    $("modalOverlay").classList.add("active");
+
+    const confirmButton = $("modalConfirm");
+
+    confirmButton.onclick = async () => {
+        try {
+            confirmButton.disabled = true;
+            confirmButton.textContent = "PLEASE WAIT...";
+
+            const shouldClose = await onConfirm();
+
+            if (shouldClose !== false) closeModal();
+
+        } catch (error) {
+            showToast(error.message || "Something went wrong.", true);
+        } finally {
+            confirmButton.disabled = false;
+            confirmButton.textContent = confirmText;
+        }
+    };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    $("modalClose").onclick = closeModal;
+    $("modalCancel").onclick = closeModal;
+
+    $("modalOverlay").addEventListener("click", event => {
+        if (event.target === $("modalOverlay")) closeModal();
+    });
 });

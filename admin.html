@@ -13,6 +13,29 @@
     <script src="admin.js" defer></script>
 </head>
 
+<!-- MODAL OVERLAY -->
+<div id="modalOverlay" class="modal-overlay">
+    <div class="modal-card" id="modalCard">
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">COUP DE GRACE</span>
+                <h2 id="modalTitle">Confirm Action</h2>
+            </div>
+            <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+
+        <div id="modalContent" class="modal-content"></div>
+
+        <div class="modal-actions">
+            <button class="modal-cancel" id="modalCancel">CANCEL</button>
+            <button class="modal-confirm" id="modalConfirm">CONFIRM</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toastContainer" class="toast-container"></div>
+
 <body>
 
     <div class="dashboard">
