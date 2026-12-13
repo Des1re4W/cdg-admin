@@ -33,6 +33,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Only role TRUE can access admin dashboard
             if (data.profile?.role !== true) {
+                const { data: session, error: sessionError } =
+                    await supabaseClient.rpc("create_admin_session", {
+                        p_admin_ign: data.profile.ign,
+                        p_admin_password: password
+                    });
+
+                if (sessionError) throw sessionError;
+
+                if (!session?.success || !session.token) {
+                    throw new Error(
+                        session?.message || "Could not create administrator session."
+                    );
+                }
+
+                sessionStorage.setItem("adminToken", session.token);
                 throw new Error("Access denied. Administrator account required.");
             }
 
