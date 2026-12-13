@@ -107,18 +107,32 @@ async function resetAccountPassword(targetIgn) {
         content: `
             <p>Are you sure you want to reset the password for
             <strong>${escapeHTML(targetIgn)}</strong>?</p>
-            <p>The new password will be <strong>123</strong>.</p>
+
+            <div class="modal-warning">
+                <strong>New Password:</strong>
+                <span>123</span>
+            </div>
+
+            <p class="muted">
+                The user will need to use this password on their next login.
+            </p>
         `,
         confirmText: "Reset Password",
         danger: true,
 
         onConfirm: async () => {
-            await adminRPC("admin_reset_password", {
-                p_target_ign: targetIgn
-            });
+            try {
+                await adminRPC("admin_reset_password", {
+                    p_target_ign: targetIgn
+                });
 
-            showToast("Password reset successfully.");
-            await loadAccounts();
+                showToast(`Password for ${targetIgn} has been reset.`);
+                await loadAccounts();
+
+            } catch (error) {
+                showToast(error.message, true);
+                throw error;
+            }
         }
     });
 }
