@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coup De Grace | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="idle-logout.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <header class="topbar">
+            <div>
+                <div class="brand">COUP DE GRACE</div>
+                <small>ACCOUNT MANAGEMENT</small>
+            </div>
+            <div class="top-actions">
+                <span id="adminName">ADMIN</span>
+                <button class="secondary" onclick="location.href='/index'">
+                    ROSTER
+                </button>
+                <button class="danger" onclick="logout()">LOGOUT</button>
+            </div>
+        </header>
+
+        <main>
+            <h1>Admin Dashboard</h1>
+            <p class="muted">Manage guild member accounts.</p>
+
+            <div class="stats">
+                <div class="stat">
+                    <small>TOTAL ACCOUNTS</small>
+                    <strong id="totalAccounts">0</strong>
+                </div>
+                <div class="stat">
+                    <small>ADMIN ACCOUNTS</small>
+                    <strong id="totalAdmins">0</strong>
+                </div>
+                <div class="stat">
+                    <small>REGISTERED MEMBERS</small>
+                    <strong id="registeredAccounts">0</strong>
+                </div>
+            </div>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Account Management</h2>
+                        <p class="muted">Create and manage member accounts.</p>
+                    </div>
+                    <button id="addAccountButton">+ ADD ACCOUNT</button>
+                </div>
+
+                <input type="search" id="searchAccounts" placeholder="Search IGN...">
+
+                <p id="statusMessage" class="message"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IGN</th>
+                                <th>ROLE</th>
+                                <th>REGISTRATION</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountTable">
+                            <tr>
+                                <td colspan="4">Loading accounts...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>COUP DE GRACE • ADMINISTRATION PANEL</footer>
+    </div>
+
+</body>
+
+</html>

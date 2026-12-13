@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CDG | Admin Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="admin-login.js" defer></script>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <div class="crest">
+            <img src="logo.png" alt="Guild Crest">
+        </div>
+
+        <div class="brand">COUP DE GRACE</div>
+
+        <div class="divider"></div>
+
+        <h1>Admin Portal</h1>
+
+        <p class="subtitle">
+            Authorized administrators only.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <label for="ign">ADMIN IGN</label>
+            <input
+                type="text"
+                id="ign"
+                placeholder="Enter your IGN"
+                required
+                autocomplete="username"
+            >
+
+            <label for="password">PASSWORD</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+            >
+
+            <div id="loginMessage" class="message"></div>
+
+            <button type="submit" id="loginButton">
+                ADMIN SIGN IN
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            COUP DE GRACE ADMINISTRATION
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
