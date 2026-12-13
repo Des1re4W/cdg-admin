@@ -44,19 +44,9 @@ async function verifyPageAccess() {
     return true;
 }
 
-async function getAdminPassword() {
-    if (adminPassword) return adminPassword;
 
-    const password = prompt("Enter your administrator password:");
-
-    if (!password) return null;
-
-    adminPassword = password;
-    return adminPassword;
-}
 
 async function adminRPC(functionName, parameters = {}) {
-    const password = await getAdminPassword();
 
     if (!password) return null;
 
