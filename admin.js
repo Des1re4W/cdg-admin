@@ -101,7 +101,27 @@ async function loadAccounts() {
         showMessage(error.message, true);
     }
 }
+async function resetAccountPassword(targetIgn) {
+    openModal({
+        title: "Reset Password",
+        content: `
+            <p>Are you sure you want to reset the password for
+            <strong>${escapeHTML(targetIgn)}</strong>?</p>
+            <p>The new password will be <strong>123</strong>.</p>
+        `,
+        confirmText: "Reset Password",
+        danger: true,
 
+        onConfirm: async () => {
+            await adminRPC("admin_reset_password", {
+                p_target_ign: targetIgn
+            });
+
+            showToast("Password reset successfully.");
+            await loadAccounts();
+        }
+    });
+}
 function renderAccounts() {
     const search = $("searchAccounts").value.trim().toLowerCase();
 
