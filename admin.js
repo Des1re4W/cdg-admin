@@ -88,11 +88,33 @@ async function loadAccounts() {
     try {
         showMessage("Loading accounts...");
 
+        console.log("=== ADMIN ACCOUNT DEBUG ===");
+        console.log("Admin IGN:", adminIgn);
+        console.log("Current Profile:", sessionStorage.getItem("currentProfile"));
+        console.log("Supabase Client:", supabaseClient);
+
+        if (!adminIgn) {
+            throw new Error("Admin IGN not found. Please log in again.");
+        }
+
+        if (!supabaseClient) {
+            throw new Error("Supabase client is not initialized.");
+        }
+
         const result = await adminRPC("admin_list_accounts");
 
-        if (!result) return;
+        console.log("RPC Result:", result);
 
-        accounts = result.accounts || [];
+        if (!result) {
+            throw new Error("No response from admin_list_accounts.");
+        }
+
+        if (!Array.isArray(result.accounts)) {
+            console.error("Invalid accounts response:", result);
+            throw new Error("RPC did not return an accounts array.");
+        }
+
+        accounts = result.accounts;
 
         $("totalAccounts").textContent = accounts.length;
 
@@ -101,7 +123,7 @@ async function loadAccounts() {
         ).length;
 
         $("registeredAccounts").textContent = accounts.filter(
-            account => account.register !== null
+            account => account.register === true
         ).length;
 
         renderAccounts();
@@ -109,8 +131,8 @@ async function loadAccounts() {
         showMessage("Accounts loaded successfully.");
 
     } catch (error) {
-        console.error(error);
-        showMessage(error.message, true);
+        console.error("ACCOUNT LOADING ERROR:", error);
+        showMessage(error.message || "Failed to load accounts.", true);
     }
 }
 
