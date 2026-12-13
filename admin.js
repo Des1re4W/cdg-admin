@@ -145,61 +145,91 @@ function renderAccounts() {
 }
 
 async function addAccount() {
-    const ign = prompt("Enter the new account IGN:");
-    if (!ign?.trim()) return;
+    openModal({
+        title: "Create Account",
+        confirmText: "CREATE ACCOUNT",
+        content: `
+            <label>IN-GAME NAME</label>
+            <input id="newIGN" placeholder="Enter IGN" maxlength="50">
 
-    const password = prompt("Enter the initial password:");
-    if (!password) return;
+            <label>INITIAL PASSWORD</label>
+            <input id="newPassword" type="password" placeholder="Enter password">
 
-    const makeAdmin = confirm(
-        "Should this account have administrator privileges?\n\nOK = Admin\nCancel = Member"
-    );
+            <label>ACCOUNT ROLE</label>
+            <select id="newRole">
+                <option value="false">Member</option>
+                <option value="true">Administrator</option>
+            </select>
+        `,
+        onConfirm: async () => {
+            const ign = $("newIGN").value.trim();
+            const password = $("newPassword").value;
+            const role = $("newRole").value === "true";
 
-    try {
-        const result = await adminRPC("admin_create_account", {
-            p_new_ign: ign.trim(),
-            p_new_password: password,
-            p_new_role: makeAdmin
-        });
+            if (!ign || !password) {
+                throw new Error("Please complete all fields.");
+            }
 
-        showMessage(result.message || "Account created successfully.");
-        await loadAccounts();
+            const result = await adminRPC("admin_create_account", {
+                p_new_ign: ign,
+                p_new_password: password,
+                p_new_role: role
+            });
 
-    } catch (error) {
-        showMessage(error.message, true);
-    }
+            await loadAccounts();
+            showToast(result.message || "Account created successfully.");
+        }
+    });
 }
 
 async function editAccount(oldIGN) {
-    const newIGN = prompt("Enter the new IGN:", oldIGN);
-    if (!newIGN?.trim() || newIGN.trim() === oldIGN) return;
+    openModal({
+        title: "Edit Account IGN",
+        confirmText: "SAVE CHANGES",
+        content: `
+            <p>Change the in-game name for <strong>${escapeHTML(oldIGN)}</strong>.</p>
+            <label>NEW IN-GAME NAME</label>
+            <input id="editIGN" value="${escapeHTML(oldIGN)}" maxlength="50">
+        `,
+        onConfirm: async () => {
+            const newIGN = $("editIGN").value.trim();
 
-    try {
-        const result = await adminRPC("admin_edit_ign", {
-            p_old_ign: oldIGN,
-            p_new_ign: newIGN.trim()
-        });
+            if (!newIGN || newIGN === oldIGN) {
+                throw new Error("Enter a different valid IGN.");
+            }
 
-        showMessage(result.message);
-        await loadAccounts();
-    } catch (error) {
-        showMessage(error.message, true);
-    }
+            const result = await adminRPC("admin_edit_ign", {
+                p_old_ign: oldIGN,
+                p_new_ign: newIGN
+            });
+
+            await loadAccounts();
+            showToast(result.message || "IGN updated.");
+        }
+    });
 }
 
-async function resetAccountPassword(ign) {
-    if (!confirm(`Reset ${ign}'s password to 123?`)) return;
+async function changeAccountRole(ign, newRole) {
+    const action = newRole ? "Promote" : "Demote";
 
-    try {
-        const result = await adminRPC("admin_reset_password", {
-            p_target_ign: ign
-        });
+    openModal({
+        title: `${action} Account`,
+        confirmText: `CONFIRM ${action.toUpperCase()}`,
+        content: `
+            <p>Are you sure you want to ${action.toLowerCase()}</p>
+            <strong>${escapeHTML(ign)}</strong>?
+            <p>New role: <strong>${newRole ? "ADMINISTRATOR" : "MEMBER"}</strong></p>
+        `,
+        onConfirm: async () => {
+            const result = await adminRPC("admin_set_account_role", {
+                p_target_ign: ign,
+                p_new_role: newRole
+            });
 
-        showMessage(result.message);
-        await loadAccounts();
-    } catch (error) {
-        showMessage(error.message, true);
-    }
+            await loadAccounts();
+            showToast(result.message || "Account role updated.");
+        }
+    });
 }
 
 async function changeAccountRole(ign, newRole) {
@@ -219,18 +249,24 @@ async function changeAccountRole(ign, newRole) {
 }
 
 async function deleteAccount(ign) {
-    if (!confirm(`Permanently delete ${ign}?\n\nThis cannot be undone.`)) return;
+    openModal({
+        title: "Delete Account",
+        confirmText: "DELETE PERMANENTLY",
+        danger: true,
+        content: `
+            <p>You are about to permanently delete:</p>
+            <strong>${escapeHTML(ign)}</strong>
+            <p>This action cannot be undone.</p>
+        `,
+        onConfirm: async () => {
+            const result = await adminRPC("admin_delete_account", {
+                p_target_ign: ign
+            });
 
-    try {
-        const result = await adminRPC("admin_delete_account", {
-            p_target_ign: ign
-        });
-
-        showMessage(result.message);
-        await loadAccounts();
-    } catch (error) {
-        showMessage(error.message, true);
-    }
+            await loadAccounts();
+            showToast(result.message || "Account deleted.");
+        }
+    });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
