@@ -31,30 +31,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data?.message || "Login failed.");
             }
 
-            // Only role TRUE can access admin dashboard
+            // Only administrators can access this page.
             if (data.profile?.role !== true) {
-                const { data: session, error: sessionError } =
-                    await supabaseClient.rpc("create_admin_session", {
-                        p_admin_ign: data.profile.ign,
-                        p_admin_password: password
-                    });
-
-                if (sessionError) throw sessionError;
-
-                if (!session?.success || !session.token) {
-                    throw new Error(
-                        session?.message || "Could not create administrator session."
-                    );
-                }
-
-                sessionStorage.setItem("adminToken", session.token);
                 throw new Error("Access denied. Administrator account required.");
             }
 
+            // Create administrator session.
+            const { data: session, error: sessionError } =
+                await supabaseClient.rpc("create_admin_session", {
+                    p_admin_ign: data.profile.ign,
+                    p_admin_password: password
+                });
+
+            if (sessionError) throw sessionError;
+
+            if (!session?.success || !session.token) {
+                throw new Error(
+                    session?.message || "Could not create administrator session."
+                );
+            }
+
+            // Save login information.
             sessionStorage.setItem(
                 "currentProfile",
                 JSON.stringify(data.profile)
             );
+
+            sessionStorage.setItem("adminToken", session.token);
 
             if (password === "123") {
                 sessionStorage.setItem("mustChangePassword", "true");
@@ -63,9 +66,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             sessionStorage.removeItem("mustChangePassword");
+
             window.location.replace("/admin");
 
         } catch (error) {
+            console.error("ADMIN LOGIN ERROR:", error);
+
             message.textContent = error.message || "Login failed.";
 
             button.disabled = false;
