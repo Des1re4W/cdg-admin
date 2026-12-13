@@ -47,8 +47,13 @@ async function verifyPageAccess() {
 
 
 async function adminRPC(functionName, parameters = {}) {
+    const password = await getAdminPassword();
 
-    if (!password) return null;
+    if (!password) {
+        throw new Error("Administrator password is required.");
+    }
+
+    console.log("Calling RPC:", functionName);
 
     const { data, error } = await supabaseClient.rpc(
         functionName,
@@ -59,12 +64,15 @@ async function adminRPC(functionName, parameters = {}) {
         }
     );
 
-    if (error) throw error;
+    if (error) {
+        console.error("Supabase RPC Error:", error);
+        throw error;
+    }
+
+    console.log("RPC Response:", data);
 
     if (!data?.success) {
-        if (
-            data?.message === "Administrator verification failed."
-        ) {
+        if (data?.message === "Administrator verification failed.") {
             adminPassword = "";
         }
 
