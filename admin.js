@@ -58,15 +58,12 @@ async function getAdminPassword() {
     adminPassword = password;
     return adminPassword;
 }
-
 async function adminRPC(functionName, parameters = {}) {
     const password = await getAdminPassword();
 
     if (!password) {
         throw new Error("Administrator password is required.");
     }
-
-    console.log("Calling RPC:", functionName);
 
     const { data, error } = await supabaseClient.rpc(
         functionName,
@@ -82,19 +79,13 @@ async function adminRPC(functionName, parameters = {}) {
         throw error;
     }
 
-    console.log("RPC Response:", data);
-
     if (!data?.success) {
-        if (data?.message === "Administrator verification failed.") {
-            adminPassword = "";
-        }
-
+        adminPassword = "";
         throw new Error(data?.message || "Operation failed.");
     }
 
     return data;
 }
-
 async function loadAccounts() {
     try {
         showMessage("Loading accounts...");
@@ -134,7 +125,7 @@ async function loadAccounts() {
         ).length;
 
         $("registeredAccounts").textContent = accounts.filter(
-            account => account.register === true
+            account => account.register !== null
         ).length;
 
         renderAccounts();
