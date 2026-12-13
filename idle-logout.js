@@ -4,7 +4,7 @@ let idleTimer;
 
 function logoutUser() {
     sessionStorage.removeItem("currentProfile");
-    window.location.replace("login.html");
+    window.location.replace("/login");
 }
 
 function resetIdleTimer() {

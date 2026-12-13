@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             sessionStorage.removeItem("mustChangePassword");
-            window.location.replace("/admin.html");
+            window.location.replace("/admin");
 
         } catch (error) {
             message.textContent = error.message || "Login failed.";
