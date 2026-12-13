@@ -104,6 +104,8 @@ function isMember() {
 // LOGOUT
 function logout() {
     sessionStorage.removeItem("currentProfile");
+    sessionStorage.removeItem("adminToken");
     sessionStorage.removeItem("mustChangePassword");
-    window.location.replace("/login");
+    window.location.replace("/admin-login.html");
 }
+window.logout = logout;
