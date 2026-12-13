@@ -195,36 +195,22 @@ function renderAccounts() {
         }).join("")
         : `<tr><td colspan="4">No accounts found.</td></tr>`;
 }
-
-async function addAccount() {
-    const ign = prompt("Enter the new account IGN:");
-
-    if (!ign || !ign.trim()) return;
-
-    const password = prompt("Enter the initial password:");
-
-    if (!password) return;
-
-    const makeAdmin = confirm(
-        "Should this account have administrator privileges?\n\nOK = Admin\nCancel = Member"
-    );
-
-    try {
-        const result = await adminRPC(
-            "admin_create_account",
-            {
-                p_new_ign: ign.trim(),
-                p_new_password: password,
-                p_new_role: makeAdmin
-            }
-        );
-
-        showMessage(result.message);
-        await loadAccounts();
-
-    } catch (error) {
-        showMessage(error.message, true);
+const result = await adminRPC(
+    "admin_create_account",
+    {
+        p_new_ign: ign.trim(),
+        p_new_password: password,
+        p_new_role: makeAdmin
     }
+);
+
+console.log("CREATE ACCOUNT RESPONSE:", result);
+
+if (result.success) {
+    showMessage("Account created. Reloading account list...");
+    await loadAccounts();
+} else {
+    showMessage(result.message || "Account creation failed.", true);
 }
 
 async function editAccount(oldIGN) {
