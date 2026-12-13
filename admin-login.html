@@ -1,59 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CDG | Admin Login</title>
-
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="login.css">
-<link rel="stylesheet" href="adminlogin.css">
+    <link rel="stylesheet" href="adminlogin.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js" defer></script>
     <script src="admin-login.js" defer></script>
 </head>
+
 <body>
 
-<div class="login-container">
-    <div class="login-card">
+    <div class="login-container">
+        <div class="login-card">
 
-        <div class="crest">
-            <img src="logo.png" alt="Guild Crest">
+            <div class="crest">
+                <img src="logo.png" alt="Guild Crest">
+            </div>
+            <div class="divider"></div>
+            <h1>COUP DE GRACE</h1>
+
+            <form id="adminLoginForm">
+
+                <label for="ign">IGN</label>
+                <input type="text" id="ign" placeholder="Enter your IGN" required autocomplete="username">
+
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" placeholder="Enter your password" required
+                    autocomplete="current-password">
+
+                <div id="loginMessage" class="message"></div>
+
+                <button type="submit" id="loginButton">
+                    ADMIN SIGN IN
+                </button>
+
+            </form>
+
+
         </div>
-        <div class="divider"></div>
-        <h1>COUP DE GRACE</h1>
-
-        <form id="adminLoginForm">
-
-            <label for="ign">IGN</label>
-            <input
-                type="text"
-                id="ign"
-                placeholder="Enter your IGN"
-                required
-                autocomplete="username"
-            >
-
-            <label for="password">PASSWORD</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-                autocomplete="current-password"
-            >
-
-            <div id="loginMessage" class="message"></div>
-
-            <button type="submit" id="loginButton">
-                ADMIN SIGN IN
-            </button>
-
-        </form>
-
-
     </div>
-</div>
 
 </body>
+
 </html>
